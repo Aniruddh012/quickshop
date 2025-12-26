@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel </title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+        }
+        .admin-sidebar a {
+            display: block;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-bottom: 1px solid #34495e;
+        }
+        .admin-sidebar a:hover {
+            background: #34495e;
+        }
+        .admin-content {
+            padding: 2rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-card h3 {
+            margin: 0;
+            font-size: 2rem;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <h2 style="padding: 0 2rem 2rem;">Admin Panel</h2>
+            <a href="#" onclick="showAdminSection('dashboard')">Dashboard</a>
+            <a href="#" onclick="showAdminSection('products')">Products</a>
+            <a href="#" onclick="showAdminSection('orders')">Orders</a>
+            <a href="#" onclick="showAdminSection('users')">Users</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-content">
+            <!-- Dashboard -->
+            <div id="admin-dashboard" class="admin-section">
+                <h1>Dashboard</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="totalProducts">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalOrders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalRevenue">$0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Management -->
+            <div id="admin-products" class="admin-section" style="display: none;">
+                <h1>Product Management</h1>
+                <button onclick="showAddProductForm()">Add New Product</button>
+                <div id="productsList"></div>
+            </div>
+
+            <!-- Orders Management -->
+            <div id="admin-orders" class="admin-section" style="display: none;">
+                <h1>Order Management</h1>
+                <div id="ordersList"></div>
+            </div>
+
+            <!-- Users Management -->
+            <div id="admin-users" class="admin-section" style="display: none;">
+                <h1>User Management</h1>
+                <div id="usersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
